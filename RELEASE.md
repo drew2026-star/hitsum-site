@@ -5,6 +5,10 @@
 listing. The full listing URL is expected to be
 `https://apps.apple.com/us/app/hitsum-golf-launch-monitor/id6813047446`, but its name part
 follows the final App Store name, so prefer the short form. Check that both open once released.
+Since 2026-12-21 the install buttons use the campaign link
+`https://apps.apple.com/app/apple-store/id6813047446?pt=128866153&ct=website&mt=8` (`&amp;` in HTML),
+so App Store Connect → Analytics counts downloads from the site under the `website` campaign.
+The JSON-LD keeps the plain link.
 Wherever a step below says `APP_STORE_URL` or `APP_ID`, use these values.
 
 Do these in order once HitSum is live on the App Store.

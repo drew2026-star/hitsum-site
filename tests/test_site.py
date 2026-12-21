@@ -146,7 +146,8 @@ class SiteFiles(unittest.TestCase):
         # Released 2026-11: every install button is Apple's badge linking the listing.
         for rel in ["index.html", "setup/index.html", "indoor/index.html", "support/index.html", "privacy/index.html", "404.html"]:
             p = page(rel)
-            self.assertIn("https://apps.apple.com/app/id6813047446", p.links, rel)
+            self.assertIn(APP_STORE_CAMPAIGN, p.links, rel)
+            self.assertNotIn("https://apps.apple.com/app/id6813047446", p.links, rel)
             self.assertNotIn("Coming soon to the App Store", p.text, rel)
 
     def test_every_page_has_an_install_cta(self):
@@ -164,6 +165,9 @@ class SiteFiles(unittest.TestCase):
     def test_404_page_passes(self):
         self.assertEqual(page_problems("404.html"), [])
 
+
+# Install buttons use the App Store Connect campaign link, so downloads from the site are counted.
+APP_STORE_CAMPAIGN = "https://apps.apple.com/app/apple-store/id6813047446?pt=128866153&ct=website&mt=8"
 
 SETUP_CLIP = "/assets/video/setup-loop.mp4"
 SETUP_ON_YOUTUBE = "https://www.youtube.com/shorts/DiPGG06o8gQ"
@@ -209,7 +213,7 @@ class Home(unittest.TestCase):
 
     def test_two_cta_regions_with_app_store_link(self):
         self.assertEqual((self.p.cta_begin, self.p.cta_end), (2, 2))
-        self.assertIn("https://apps.apple.com/app/id6813047446", self.p.links)
+        self.assertIn(APP_STORE_CAMPAIGN, self.p.links)
         self.assertNotIn("Coming soon to the App Store", self.p.text)
 
     def test_sections_present(self):
