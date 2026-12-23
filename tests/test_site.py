@@ -393,7 +393,7 @@ class Privacy(unittest.TestCase):
         self.assertEqual(parse_page(policy).h2s, want)
 
     def test_effective_date(self):
-        self.assertIn("December 3, 2026", self.p.text)
+        self.assertIn("December 23, 2026", self.p.text)
 
     @unittest.skipUnless(SRC_MD.exists(), "golftrace repo not on this machine")
     def test_every_line_of_the_policy_is_on_the_page(self):
