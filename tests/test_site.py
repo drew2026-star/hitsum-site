@@ -6,6 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from tools import build_privacy
 from tools.sitecheck import check_page, check_site, parse_page
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -375,7 +376,7 @@ class Support(unittest.TestCase):
         self.assertEqual(self.p.h1s, ["HitSum support"])
 
 
-SRC_MD = Path.home() / "AndroidStudioProjects/golftrace/docs/legal/privacy.md"
+GOLFTRACE = build_privacy.REPO
 
 
 class Privacy(unittest.TestCase):
@@ -385,9 +386,9 @@ class Privacy(unittest.TestCase):
     def test_privacy_passes_page_check(self):
         self.assertEqual(page_problems("privacy/index.html"), [])
 
-    @unittest.skipUnless(SRC_MD.exists(), "golftrace repo not on this machine")
+    @unittest.skipUnless(GOLFTRACE.exists(), "golftrace repo not on this machine")
     def test_headings_match_source(self):
-        want = [line[3:].strip() for line in SRC_MD.read_text().splitlines() if line.startswith("## ")]
+        want = [line[3:].strip() for line in build_privacy.policy().splitlines() if line.startswith("## ")]
         html = (ROOT / "privacy/index.html").read_text()
         policy = html[html.index("<!-- POLICY:BEGIN"):html.index("<!-- POLICY:END -->")]
         self.assertEqual(parse_page(policy).h2s, want)
@@ -395,7 +396,7 @@ class Privacy(unittest.TestCase):
     def test_effective_date(self):
         self.assertIn("December 23, 2026", self.p.text)
 
-    @unittest.skipUnless(SRC_MD.exists(), "golftrace repo not on this machine")
+    @unittest.skipUnless(GOLFTRACE.exists(), "golftrace repo not on this machine")
     def test_every_line_of_the_policy_is_on_the_page(self):
         def plain(line):
             line = re.sub(r"^(#+ |- )", "", line.strip())
@@ -407,7 +408,7 @@ class Privacy(unittest.TestCase):
             return " ".join(line.split())
         # The text extractor joins tag boundaries with a space ("<strong>x</strong>." -> "x .").
         text = re.sub(r" ([.,;:)])", r"\1", " ".join(self.p.text.split()))
-        for line in SRC_MD.read_text().splitlines():
+        for line in build_privacy.policy().splitlines():
             want = plain(line)
             if want:
                 self.assertIn(want, text)

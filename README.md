@@ -62,8 +62,8 @@ python3 tools/build_images.py
 
 ## Privacy policy
 
-`privacy/index.html` is generated from the app repo's `docs/legal/privacy.md`. After the policy
-changes there, run:
+`privacy/index.html` is generated from the app repo's `docs/legal/privacy.md` on its
+`master` branch, whatever branch the folder has checked out. After the policy changes there, run:
 
 ```bash
 python3 tools/build_privacy.py
